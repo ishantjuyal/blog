@@ -7,17 +7,17 @@ import { projects } from "../data/projects";
 const latestPosts = (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 2);
 const selectedProjects = projects.filter((project) => project.favorite).slice(0, 3);
 ---
-<SiteLayout title="Ishant Juyal — Product Manager & Builder" description="Ishant Juyal is a product manager at PICKUP Coffee, former co-founder of Crework, and builder of PM Quest, TailorUp, and Appvia. Projects, work, and notes.">
+<SiteLayout title="Ishant Juyal — Product Manager & Builder" description="Ishant Juyal is a product manager at Shuru, currently working on DesignOps, former co-founder of Crework, and builder of PM Quest, Secret Santa Organizer, and Chrome extensions.">
   <main id="main">
     <div id="home-content">
       <header class="home-intro">
         <h1>Ishant Juyal</h1>
         <p>I build products and figure things out along the way.</p>
-        <p class="intro-detail">Product at <a href="/work">PICKUP Coffee</a>. Previously co-founded Crework.<br class="desktop-break" /> An engineer by education, an occasional <a href="/notes">writer</a> by habit.</p>
+        <p class="intro-detail">Product at <a href="/work">Shuru</a>, currently working on DesignOps.<br /> Previously co-founded Crework.<br class="desktop-break" /> An engineer by education, an occasional <a href="/notes">writer</a> by habit.</p>
       </header>
       <section class="home-section" aria-labelledby="projects-heading">
         <div class="section-heading">
-          <h2 id="projects-heading" class="section-label">A few things I’ve made</h2>
+          <h2 id="projects-heading" class="section-label">Active projects</h2>
           <a href="/projects">All projects <span aria-hidden="true">↗</span></a>
         </div>
         <ul class="index-list home-projects">

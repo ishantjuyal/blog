@@ -3,17 +3,40 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import ContactInvitation from "../components/ContactInvitation.astro";
 import { resume } from "../data/resume";
 ---
-<SiteLayout title="Work — Ishant Juyal" description="Product experience across PICKUP Coffee, Crework, Houseworks, and Jar.">
+<SiteLayout title="Work — Ishant Juyal" description="Product at Shuru: currently working on DesignOps, previously on PICKUP Coffee. Selected work and experience at Crework, Houseworks, and Jar.">
   <main id="main">
-    <header class="page-intro"><h1>Work</h1><p>Product manager and ex-founder. Consumer apps, growth, and the systems behind them.</p></header>
+    <header class="page-intro"><h1>Work</h1><p>Product manager and ex-founder. Consumer apps, business software, and the systems behind them.</p></header>
+    <section class="page-section" id="selected-work" aria-labelledby="selected-work-heading">
+      <h2 class="section-label" id="selected-work-heading">Selected work</h2>
+      <a class="work-story" href="/work/reducing-order-cancellations">
+        <h3>Reducing cancellations by fixing a mismatch in order tracking</h3>
+        <span class="story-meta">PICKUP Coffee · Store operations</span>
+        <p>How customer feedback and timing analysis revealed a gap between how baristas worked and what customers saw.</p>
+        <span class="story-action">Read the story</span>
+      </a>
+    </section>
     <section class="page-section" aria-labelledby="career-heading">
       <h2 class="section-label" id="career-heading">Where I’ve been</h2>
       <div class="career-list">
-        {resume.experience.map((job) => (
-          <details class="job" data-career-company={job.company}>
-            <summary><span><strong>{job.company}</strong><span class="job-role">{job.role}</span></span><span class="job-period">{job.period}<span class="expand-mark" aria-hidden="true">+</span></span></summary>
-            <div class="prose small"><ul>{job.bullets.map((bullet) => <li>{bullet}</li>)}</ul></div>
-          </details>
+        {resume.experience.map((job, index) => (
+          <section class="job" aria-labelledby={`job-${index}`}>
+            <header class="job-header">
+              <div><h3 id={`job-${index}`}>{job.company}</h3><p class="job-role">{job.role}</p></div>
+              <p class="job-period">{job.period}</p>
+            </header>
+            <div class="prose job-content">
+              {"currentWork" in job && (
+                <div class="current-work">
+                  <h4>{job.currentWork.name}</h4>
+                  <p class="assignment-meta">Current in-house product · Ongoing</p>
+                  <p>{job.currentWork.description}</p>
+                  <p><a href={job.currentWork.url} target="_blank" rel="noopener noreferrer">Visit {job.currentWork.name}</a></p>
+                </div>
+              )}
+              {"bulletsHeading" in job && <h4>{job.bulletsHeading}</h4>}
+              <ul>{job.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+            </div>
+          </section>
         ))}
       </div>
     </section>
@@ -26,17 +49,27 @@ import { resume } from "../data/resume";
   </main>
 </SiteLayout>
 <style>
+  .work-story { display: block; padding: 14px 0 5px; text-decoration: none; }
+  .work-story h3 { max-width: 530px; font-size: 20px; line-height: 1.45; letter-spacing: -0.3px; }
+  .story-meta { display: block; margin-top: 9px; color: var(--site-muted); font-size: 13px; }
+  .work-story p { max-width: 560px; margin-top: 12px; font-size: 16px; }
+  .story-action { display: inline-block; margin-top: 14px; font-size: 14px; text-decoration: underline; text-decoration-color: var(--site-border); text-underline-offset: 4px; }
+  .work-story:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .work-story:hover .story-action { text-decoration-color: currentColor; }
   .career-list { margin-top: 10px; }
+  .job { padding: 22px 0 28px; }
   .job + .job { border-top: 1px solid var(--site-border); }
-  summary { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 17px 0; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary strong { font-weight: 500; font-size: 14px; }
-  summary:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-  .job-role { display: block; font-size: 12px; color: var(--site-muted); }
-  .job-period { display: flex; gap: 16px; color: var(--site-muted); font-size: 11px; white-space: nowrap; }
-  .expand-mark { font-family: var(--site-mono); }
-  details[open] .expand-mark { transform: rotate(45deg); }
-  .job .prose { padding: 3px 0 13px; }
+  .job-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; }
+  .job-header h3 { font-size: 19px; }
+  .job-role { margin-top: 3px; font-size: 14px; color: var(--site-muted); }
+  .job-period { color: var(--site-muted); font-size: 13px; white-space: nowrap; }
+  .job-content { font-size: 16px; }
+  .job-content h4 { margin: 0 0 12px; font-size: 16px; }
+  .job-content > ul { margin-bottom: 0; }
+  .current-work { margin-bottom: 28px; }
+  .current-work h4 { margin-bottom: 4px; }
+  .current-work .assignment-meta { margin-bottom: 14px; color: var(--site-muted); font-size: 13px; }
+  .current-work a { font-size: 14px; }
   .education { margin-top: 13px; font-size: 14px; }
-  @media (max-width: 500px) { summary { flex-wrap: wrap; gap: 5px; } .job-period { width: 100%; justify-content: space-between; } }
+  @media (max-width: 500px) { .job-header { flex-wrap: wrap; gap: 5px; } .job-period { width: 100%; } }
 </style>

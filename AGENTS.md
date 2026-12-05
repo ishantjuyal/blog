@@ -34,13 +34,14 @@ Every event includes `page_path`, `page_title`, `page_section`, `hostname`, and 
 | `contact_link_clicked` | Email/phone link | `contact_method`, `link_context`, optional `contact_intent`/`contact_channel`; no contact address, email subject/body, or link text |
 | `social_link_clicked` | LinkedIn, GitHub, X/Twitter link | `social_platform`, `destination_domain`, link properties, optional `contact_intent`/`contact_channel` |
 | `outbound_link_clicked` | Other external link | `destination_domain`, link properties |
-| `career_details_opened` | Expand a company on Work | `company`, `link_context: career_history` |
 | `mode_changed` | Toggle Fun/Simple mode or exit with Escape | `mode`, `input_method` |
 | `world_place_discovered` | Reach an unvisited stop in the current walk | `place_id`, `places_found`, `input_method` |
 | `world_completed` | Discover the sixth unique stop | `places_found` |
 | `world_restarted` | Click Start over | Previous `places_found` |
 
-Career collapse, ordinary game movement, revisits, automatic mode restoration, and skip-to-content anchors do not generate custom events. Game tracking lives in `src/scripts/fun-world.ts`; company labels are on Work's details elements. Classifications are mutually exclusive per link action. Middle-click is supported; right-click is not counted.
+Static career content, ordinary game movement, revisits, automatic mode restoration, and skip-to-content anchors do not generate custom events. Game tracking lives in `src/scripts/fun-world.ts`. Classifications are mutually exclusive per link action. Middle-click is supported; right-click is not counted.
+
+Work presents Shuru as the continuous employer from October 2024 to the present, with DesignOps as the current in-house product and PICKUP Coffee as previous client work, both within the Shuru entry. All four career entries are permanently visible static sections, with no expand/collapse controls. `career_details_opened` and its toggle handler were retired on 4 December 2026; historical events remain historical and must not be replaced with automatic impressions. The DesignOps link to `https://getdesignops.ai/` uses the existing `outbound_link_clicked` event with `link_context: body`; it is not an independent side project or a completed achievement case study.
 
 On the focused game board, Enter opens the place within discovery range through its existing Explore link. It sends the same single `project_opened` or `navigation_clicked` event with `link_context: fun_mode`; no separate keyboard-entry event. Enter away from a place, in Simple mode, or from key-repeat does not open a place. Focused landmarks retain their native button activation.
 
@@ -52,7 +53,9 @@ Both CTA event types include `contact_channel` (`email`, `linkedin`, or `x`) for
 
 ## Routes and SEO
 
-Current routes: `/`, `/projects`, seven `/projects/[slug]` pages, `/notes`, two `/notes/[slug]` pages, `/work`, `/life`. Native Vercel permanent redirects and Astro fallback stubs preserve `/lab`, `/writing`, their existing detail URLs, and `/resume`. Do not restore removed work case studies or other legacy routes without user instruction.
+Current routes: `/`, `/projects`, four `/projects/[slug]` pages, `/notes`, two `/notes/[slug]` pages, `/work`, `/work/reducing-order-cancellations`, `/life`. Work lists selected professional stories above career history. The cancellation story is a new, user-authorized page; it reports a qualitative outcome without an unverified percentage or revenue claim. Story and return links use the existing `navigation_clicked` event; story page views have `page_section: work`. Native Vercel permanent redirects and Astro fallback stubs preserve `/lab`, `/writing`, their existing detail URLs, and `/resume`. Do not restore removed work case studies or other legacy routes without user instruction.
+
+Projects lists PM Quest and Secret Santa Organizer as active projects, and Year Progress Tracker and Focus Hours separately as live Chrome extensions. Appvia, TailorUp, and Loopwise are removed; their `/projects/` and `/lab/` URLs redirect to `/projects` without analytics initialization. Home features only the two active projects. The six game stops are PM Quest, Secret Santa, Projects, Notes, Work, and Life; Projects uses ordinary `navigation_clicked`.
 
 The canonical production origin is `https://www.ishantjuyal.com`. `sitemap.xml.ts` contains only indexable pages. Redirects and 404 are excluded. Preview builds have noindex and disallow crawling.
 
@@ -66,7 +69,7 @@ The canonical production origin is `https://www.ishantjuyal.com`. `sitemap.xml.t
 
 ## Verification and changes
 
-Run `npm run check` to build and validate SEO plus analytics across every generated page/link and game/career interactions. Tests use fake SDK clients and never send events. A passing test proves application dispatch, not provider ingestion.
+Run `npm run check` to build and validate SEO plus analytics across every generated page/link and game interaction, and confirm static career content stays silent. Tests use fake SDK clients and never send events. A passing test proves application dispatch, not provider ingestion.
 
 On an allowed production host, `?analytics_debug=1` enables session-scoped diagnostics and marks QA events with `is_debug: true`. `?analytics_debug=0` ends diagnostics. Mixpanel `accepted` is an ingestion acknowledgement; GA `processed_by_tag` is not proof the event reached reports. Use GA DebugView/Realtime and Mixpanel Events for end-to-end verification.
 

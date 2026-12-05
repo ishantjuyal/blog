@@ -1,20 +1,35 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { projects } from "../data/projects";
+const groups = [
+  { title: "Active projects", items: projects.filter((project) => project.status === "Active") },
+  { title: "Chrome extensions", items: projects.filter((project) => project.type === "Chrome extension") },
+];
 ---
-<SiteLayout title="Projects — Ishant Juyal" description="Small tools, side projects, and experiments by Ishant Juyal.">
+<SiteLayout title="Projects — Ishant Juyal" description="Active projects and live Chrome extensions by Ishant Juyal.">
   <main id="main">
     <header class="page-intro">
       <h1>Things I’ve made</h1>
-      <p>Small tools, side projects, and ideas I wanted to try.</p>
+      <p>Two active projects, plus two live Chrome extensions.</p>
     </header>
+    {groups.map((group) => (
+    <section class="project-group" aria-label={group.title}>
+    <h2 class="section-label">{group.title}</h2>
     <ul class="index-list project-grid">
-      {projects.map((project) => (
+      {group.items.map((project) => (
         <li><a class="index-link project-card" href={`/projects/${project.slug}`} data-project-name={project.name} data-project-code={project.code} data-project-type={project.type}>
-          <div><h2>{project.name}</h2><p>{project.shortDescription}</p></div>
+          <div><h3>{project.name}</h3><p>{project.shortDescription}</p></div>
           <span class="arrow" aria-hidden="true">↗</span>
         </a></li>
       ))}
     </ul>
+    </section>
+    ))}
   </main>
 </SiteLayout>
+
+<style>
+  .project-group + .project-group { margin-top: 36px; }
+  .project-group > h2 { margin-bottom: 12px; }
+  .project-group h3 { font-size: 16px; font-weight: 500; }
+</style>

@@ -1,4 +1,4 @@
-import { allowedHost, baseProperties, classifyLink, cleanText, compact, linkContext, safePageURL, type Properties, type SiteEvent } from "./analytics-events";
+import { allowedHost, baseProperties, classifyLink, compact, linkContext, safePageURL, type Properties, type SiteEvent } from "./analytics-events";
 import { loadMixpanelLibrary } from "./mixpanel-loader.js";
 
 type MixpanelClient = {
@@ -107,10 +107,4 @@ if (element && !window.siteAnalytics) {
   }
   document.addEventListener("click", onLinkClick, true);
   document.addEventListener("auxclick", onLinkClick, true);
-  document.addEventListener("toggle", (event) => {
-    const details = event.target;
-    if (details instanceof HTMLDetailsElement && details.open && details.dataset.careerCompany) {
-      track("career_details_opened", { company: cleanText(details.dataset.careerCompany), link_context: "career_history" });
-    }
-  }, true);
 }

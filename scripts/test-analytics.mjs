@@ -3,7 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import vm from 'node:vm';
 import { build } from 'esbuild';
-import { AuditElement, AuditDetails, documentFrom } from './audit-dom.mjs';
+import { AuditElement, documentFrom } from './audit-dom.mjs';
 
 const bundle = async entry => (await build({entryPoints: [entry], bundle: true, write: false, format: 'iife', platform: 'browser'})).outputFiles[0].text;
 const analytics = await bundle('src/scripts/analytics.ts');
@@ -18,7 +18,7 @@ function create(html, path = '/', overrides = {}, hostname = 'www.ishantjuyal.co
   node.textContent = JSON.stringify(config);
   const mp = []; const initializations = []; const storage = new Map(); const logs = []; const windowListeners = new Map();
   const sandbox = {
-    document, location: new URL(`https://${hostname}${path}`), URL, Element: AuditElement, HTMLDetailsElement: AuditDetails,
+    document, location: new URL(`https://${hostname}${path}`), URL, Element: AuditElement,
     console: {info: (...args) => logs.push(args)}, setTimeout, clearTimeout,
     sessionStorage: {getItem:k=>storage.get(k)||null, setItem:(k,v)=>storage.set(k,v), removeItem:k=>storage.delete(k)},
     matchMedia: () => ({matches:true}), addEventListener:(type,callback)=>{if(!windowListeners.has(type))windowListeners.set(type,[]);windowListeners.get(type).push(callback);},
@@ -116,8 +116,11 @@ const anchor=env.document.querySelectorAll('a').find(a=>a.getAttribute('href')==
 anchor.dispatch('auxclick',{button:1});assert.equal(env.mp.length,1);assert.equal(env.ga().length,1);
 env.clear();anchor.dispatch('auxclick',{button:2});assert.equal(env.mp.length,0);
 const work=create(await readFile('dist/work/index.html','utf8'),'/work');work.clear();
-for(const details of work.document.querySelectorAll('details')) {details.open=true;details.dispatch('toggle');assert.equal(work.mp.at(-1).name,'career_details_opened');const count=work.mp.length;details.open=false;details.dispatch('toggle');assert.equal(work.mp.length,count);}
-assert.equal(work.mp.length,4);
+assert.equal(work.document.querySelectorAll('details, summary').length,0,'career history must be readable without expanding a disclosure');
+assert.equal(work.document.querySelectorAll('.job').length,4);
+for(const job of work.document.querySelectorAll('.job')) job.querySelector('h3').dispatch('click');
+assert.equal(work.mp.length,0,'static career headings must not send interaction events');
+assert.equal(work.ga().length,0,'static career headings must stay silent in both providers');
 env=create(home);env.clear();vm.runInContext(game,env.context);assert.equal(env.mp.length,0,'restoring mode must not count as interaction');
 env.document.querySelector('#mode-toggle').dispatch('click');assert.equal(env.mp.at(-1).name,'mode_changed');assert.equal(env.mp.at(-1).properties.mode,'fun');
 for(const button of env.document.querySelectorAll('[data-stop]'))button.dispatch('click');
@@ -137,7 +140,7 @@ for(const method of ['keyboard','controls']) {
   assert.equal(env.mp.length,1,'walking only emits an event when discovering a place');
   assert.equal(env.mp[0].name,'world_place_discovered');
   assert.equal(env.mp[0].properties.input_method,method);
-  assert.equal(env.mp[0].properties.place_id,'tailorup');
+  assert.equal(env.mp[0].properties.place_id,'secret-santa');
 }
 const gameStops=JSON.parse(documentFrom(home).querySelector('#world-board').dataset.stops);
 for(const stop of gameStops) {
@@ -197,4 +200,4 @@ env=create(home,'/?email=private@example.com&utm_source=newsletter&utm_campaign=
 assert.equal(env.mp[0].properties.utm_source,'newsletter');
 assert.ok(!env.mp[0].properties.$current_url.includes('email='));
 assert.ok(!env.mp[0].properties.$current_url.includes('analytics_debug='));
-console.log(JSON.stringify({status:'passed',pages:pageCount,links:linkCount,silentRedirects:redirectCount,checks:['one page view per provider','all link categories and project actions','exact production hosts only','independent provider failures','middle click','career expansion','game discovery/completion/revisit/reset/exit'],pageEvents:rows},null,2));
+console.log(JSON.stringify({status:'passed',pages:pageCount,links:linkCount,silentRedirects:redirectCount,checks:['one page view per provider','all link categories and project actions','exact production hosts only','independent provider failures','middle click','static career content stays silent','game discovery/completion/revisit/reset/exit'],pageEvents:rows},null,2));

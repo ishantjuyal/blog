@@ -13,15 +13,19 @@ export const resume = {
   experience: [
     {
       role: "Product Manager",
-      company: "Pickup Coffee via Shuru",
+      company: "Shuru",
       companyParts: [
-        { text: "Pickup Coffee", href: "https://pickup-coffee.com/" },
-        { text: " via " },
         { text: "Shuru", href: "https://shurutech.com/" },
       ],
       period: "Oct 2024 – Present",
+      currentWork: {
+        name: "DesignOps",
+        description: "I’m working on DesignOps, Shuru’s own product for interior and kitchen & bath design studios. It brings project work, client approvals, procurement, and business operations into one place, with AI helping prepare the work for designers to review.",
+        url: "https://getdesignops.ai/",
+      },
+      bulletsHeading: "PICKUP Coffee · Previous client work",
       bullets: [
-        "Launched in-app Delivery by integrating Pandago end-to-end; delivery now contributing 15% of app orders and approximately 9.6M Peso in monthly revenue.",
+        "Launched in-app Delivery for PICKUP Coffee by integrating Pandago end-to-end; delivery contributed 15% of app orders and approximately 9.6M Peso in monthly revenue during my work on the product.",
         "Led Mexico product launch end-to-end across Customer App, Barista App, and Backoffice, owning localization, market-specific user and store flows, payment readiness, integrations, and release planning.",
         "Built Pickup Coffee’s product analytics foundation by leading CleverTap migration, event taxonomy, and A/B testing guidelines, enabling teams to track user journeys, campaign performance, feature adoption, and product impact.",
         "Ideated and launched Quests - a gamification feature driving 80K+ user engagements, 2.2K quest completions, and 1.3K reward claims. Orders per user increased by 17% increasing revenue by 5M Peso during the campaign.",

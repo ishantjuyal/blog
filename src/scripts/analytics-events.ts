@@ -1,7 +1,7 @@
 import { projects } from "../data/projects";
 
 export type Properties = Record<string, string | number | boolean | undefined>;
-export type SiteEvent = "page_viewed" | "navigation_clicked" | "note_opened" | "project_opened" | "newsletter_opened" | "contact_link_clicked" | "social_link_clicked" | "outbound_link_clicked" | "mode_changed" | "world_place_discovered" | "world_completed" | "world_restarted" | "career_details_opened";
+export type SiteEvent = "page_viewed" | "navigation_clicked" | "note_opened" | "project_opened" | "newsletter_opened" | "contact_link_clicked" | "social_link_clicked" | "outbound_link_clicked" | "mode_changed" | "world_place_discovered" | "world_completed" | "world_restarted";
 export type TrackedEvent = { name: SiteEvent; properties: Properties };
 export const siteHosts = ["ishantjuyal.com", "www.ishantjuyal.com"];
 

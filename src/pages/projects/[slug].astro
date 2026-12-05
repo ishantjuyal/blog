@@ -12,7 +12,7 @@ const nextProject = projects[(currentIndex + 1) % projects.length];
   <main id="main">
     <a class="back-link" href="/projects">← All projects</a>
     <header class="page-intro">
-      <span class="eyebrow">{project.type}</span>
+      <span class="eyebrow">{project.type} · {project.status}</span>
       <h1>{project.name}</h1>
       <p>{project.shortDescription}</p>
     </header>
