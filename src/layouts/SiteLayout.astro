@@ -79,7 +79,6 @@ const navItems = [
             <a href={item.href} aria-current={path === item.href || path.startsWith(`${item.href}/`) ? "page" : undefined}>{item.label}</a>
           ))}
         </nav>
-        {path === "/" && <button id="mode-toggle" class="mode-toggle" type="button" aria-pressed="false" aria-controls="home-content fun-world" hidden><span class="mode-symbol" aria-hidden="true">✳</span><span data-mode-label>Fun mode</span></button>}
       </header>
       <slot />
       <SiteFooter />

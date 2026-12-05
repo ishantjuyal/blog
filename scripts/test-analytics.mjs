@@ -95,7 +95,7 @@ for(const file of files) {
 }
 const home=await readFile('dist/index.html','utf8');
 for(const [file,intents] of [
-  ['dist/index.html',['role','role','question','question','question']],
+  ['dist/index.html',['role','question']],
   ['dist/work/index.html',['role','role']],
   ['dist/life/index.html',['question','question','question']],
   ['dist/notes/books/index.html',['feedback','feedback','feedback']],
@@ -121,6 +121,8 @@ assert.equal(work.document.querySelectorAll('.job').length,4);
 for(const job of work.document.querySelectorAll('.job')) job.querySelector('h3').dispatch('click');
 assert.equal(work.mp.length,0,'static career headings must not send interaction events');
 assert.equal(work.ga().length,0,'static career headings must stay silent in both providers');
+// Retain interaction coverage for a future return of Fun mode.
+if(documentFrom(home).querySelector('#mode-toggle')) {
 env=create(home);env.clear();vm.runInContext(game,env.context);assert.equal(env.mp.length,0,'restoring mode must not count as interaction');
 env.document.querySelector('#mode-toggle').dispatch('click');assert.equal(env.mp.at(-1).name,'mode_changed');assert.equal(env.mp.at(-1).properties.mode,'fun');
 for(const button of env.document.querySelectorAll('[data-stop]'))button.dispatch('click');
@@ -177,6 +179,14 @@ for(const stop of gameStops) {
   assert.equal(env.mp.length,0,'walking away must not enter the last discovered place');
   assert.deepEqual(clicked,[stop.href],'a place should only open once');
 }
+} else {
+  env=create(home);env.clear();
+  env.sandbox.sessionStorage.setItem('ishant-little-world-v1',JSON.stringify({enabled:true}));
+  vm.runInContext(game,env.context);
+  assert.equal(env.document.querySelector('#fun-world'),null,'disabled game must not be rendered');
+  assert.equal(env.document.querySelector('#home-content').hidden,false,'saved Fun mode must not hide Home');
+  assert.equal(env.mp.length,0);assert.equal(env.ga().length,0);
+}
 env=create(home);env.clear();
 for(const callback of env.windowListeners.get('pageshow'))callback({persisted:false});
 assert.equal(env.mp.length,0,'normal pageshow must not duplicate the initial page view');
@@ -200,4 +210,4 @@ env=create(home,'/?email=private@example.com&utm_source=newsletter&utm_campaign=
 assert.equal(env.mp[0].properties.utm_source,'newsletter');
 assert.ok(!env.mp[0].properties.$current_url.includes('email='));
 assert.ok(!env.mp[0].properties.$current_url.includes('analytics_debug='));
-console.log(JSON.stringify({status:'passed',pages:pageCount,links:linkCount,silentRedirects:redirectCount,checks:['one page view per provider','all link categories and project actions','exact production hosts only','independent provider failures','middle click','static career content stays silent','game discovery/completion/revisit/reset/exit'],pageEvents:rows},null,2));
+console.log(JSON.stringify({status:'passed',pages:pageCount,links:linkCount,silentRedirects:redirectCount,checks:['one page view per provider','all link categories and project actions','exact production hosts only','independent provider failures','middle click','static career content stays silent','game disabled without restoring saved mode'],pageEvents:rows},null,2));

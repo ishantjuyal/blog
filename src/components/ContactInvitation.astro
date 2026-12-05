@@ -7,7 +7,7 @@ const { kind = "both", topic } = Astro.props;
 const source = new URL(Astro.url.pathname, Astro.site).href;
 const email = "ishantnit@gmail.com";
 const invitations = {
-  both: { heading: "Get in touch", description: "I read messages on LinkedIn and X. Email works too." },
+  both: { heading: "Get in touch", description: "Have a role in mind, or a question? Send me a note." },
   role: { heading: "Have a role in mind?", description: "Tell me about your team and what you’re building. Find me on LinkedIn, or send an email." },
   question: { heading: "Have a question?", description: "Getting into product, building something, or curious about my experience? Find me on LinkedIn or X." },
   feedback: { heading: "What did you think?", description: "If something here was useful, or you see it differently, I’d like to hear." },
@@ -41,12 +41,11 @@ const twitter = { label: "X", href: "https://x.com/juyal_ishant" };
     {intents.map((intent) => {
       const action = actions[intent];
       const href = `mailto:${email}?subject=${encodeURIComponent(action.subject)}&body=${encodeURIComponent(`${action.body}\n\nFound you here: ${source}`)}`;
-      const channels = intent === "role" ? [linkedin] : [linkedin, twitter];
+      const channels = kind === "both" ? [] : intent === "role" ? [linkedin] : [linkedin, twitter];
       return <div class="contact-group" role="group" aria-label={action.label}>
-        {kind === "both" && <h3>{action.label}</h3>}
         <div class="contact-actions">
           {channels.map((channel) => <a href={channel.href} target="_blank" rel="noopener noreferrer" data-contact-intent={intent} aria-label={`${action.label} on ${channel.label}`}>{channel.label} <span aria-hidden="true">↗</span></a>)}
-          <a href={href} data-contact-intent={intent} aria-label={`${action.label} by email`}>Email <span aria-hidden="true">↗</span></a>
+          <a href={href} data-contact-intent={intent} aria-label={`${action.label} by email`}>{kind === "both" ? action.label : "Email"} <span aria-hidden="true">↗</span></a>
         </div>
       </div>;
     })}
@@ -57,11 +56,9 @@ const twitter = { label: "X", href: "https://x.com/juyal_ishant" };
   h2 { font-size: 14px; margin-bottom: 5px; }
   p { color: var(--site-muted); font-size: 13px; line-height: 1.8; max-width: 490px; }
   .contact-groups { margin-top: 12px; }
-  .contact-groups-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 17px; }
-  h3 { font-size: 12px; font-weight: 400; margin-bottom: 6px; color: var(--site-muted); }
+  .contact-groups-pair { display: flex; flex-wrap: wrap; gap: 12px 24px; }
   .contact-actions { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
   a { text-decoration-color: var(--site-muted); }
   a:hover { text-decoration-color: currentColor; }
   a span { color: var(--site-muted); font-size: 11px; }
-  @media (max-width: 380px) { .contact-groups-pair { grid-template-columns: minmax(0, 1fr); gap: 15px; } }
 </style>

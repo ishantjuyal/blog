@@ -68,7 +68,7 @@ Keyboard update, 26 September 2026: pressing Enter on the game board while at an
 
 | Page | Additional actions |
 |---|---|
-| `/` | Two featured project details → `project_opened(details)`; two notes → `note_opened`; role invitation → LinkedIn/email; question invitation → LinkedIn/X/email; all four game event types listed above; game Explore links → project or ordinary navigation events |
+| `/` | Two featured project details → `project_opened(details)`; two notes → `note_opened`; role and question invitations → purpose-labelled email links; social profiles appear once in the footer; Fun mode and its toggle are not rendered |
 | `/projects` | Four project links across Active projects and Chrome extensions → `project_opened(details)` |
 | `/projects/pm-quest` | Visit PM Quest → `project_opened(visit)`; next Secret Santa → `project_opened(details)`; All projects → navigation |
 | `/projects/secret-santa` | Visit Secret Santa → `project_opened(visit)`; next Year Progress → `project_opened(details)`; All projects → navigation |
@@ -156,3 +156,7 @@ For a real production check, visit `https://www.ishantjuyal.com/?analytics_debug
 The earlier Vercel connection request was declined, so publication remains pending permission to connect this checkout to the existing `blog` project. After deployment, verify all public routes, redirect status codes, sitemap/robots, and production tracking requests. Then confirm representative events and their parameters in GA4 DebugView/Realtime and Mixpanel Events. The in-app analytics tabs requested sign-in, and computer access to Brave was not approved. The supplied GA screenshot was readable, but no dashboard-level event receipt has been confirmed yet.
 
 Project cleanup, 4 December 2026: only PM Quest and Secret Santa Organizer are featured as active projects. Year Progress Tracker and Focus Hours remain live under Chrome extensions. Appvia, TailorUp, and Loopwise are removed from listings, detail pages, metadata, and the sitemap. The game retains six stops: PM Quest, Secret Santa, Projects, Notes, Work, and Life. The Projects stop uses the existing navigation event; all other event semantics are unchanged.
+
+Home contact simplification, 5 December 2026: the invitation shows one “Discuss a role” email link and one “Ask me a question” email link, preserving their draft prompts and intent/channel properties. LinkedIn and X remain generic footer links without inferred intent. Other pages retain their contextual channel choices. No new events or handlers.
+
+Fun mode hidden, 5 December 2026: removed the Home game mount and header toggle, while retaining the component, script, and dormant interaction checks for future use. The current build verifies that saved Fun mode state cannot hide Home and no game events are dispatched. Historical game events remain unchanged.

@@ -45,7 +45,7 @@ Work presents Shuru as the continuous employer from October 2024 to the present,
 
 On the focused game board, Enter opens the place within discovery range through its existing Explore link. It sends the same single `project_opened` or `navigation_clicked` event with `link_context: fun_mode`; no separate keyboard-entry event. Enter away from a place, in Simple mode, or from key-repeat does not open a place. Focused landmarks retain their native button activation.
 
-`src/components/ContactInvitation.astro` offers role contact on Home/Work, questions on Home/Life, and feedback on both note pages. Roles use LinkedIn or email; questions/feedback use LinkedIn, X, or email. The single delegated link handler sends `contact_intent` only for the whitelisted `data-contact-intent` values `role`, `question`, and `feedback`, with `link_context: contact_invitation`. Generic footer links omit intent. No new events or duplicate handlers are needed.
+`src/components/ContactInvitation.astro` offers role contact on Home/Work, questions on Home/Life, and feedback on both note pages. Home uses two purpose-labelled email links, with social profiles available once in the footer. On Work, roles use LinkedIn or email; on Life and note pages, questions/feedback use LinkedIn, X, or email. The single delegated link handler sends `contact_intent` only for the whitelisted `data-contact-intent` values `role`, `question`, and `feedback`, with `link_context: contact_invitation`. Generic footer links omit intent. No new events or duplicate handlers are needed.
 
 Social CTAs open profile pages, not guaranteed DM composers. Email alternatives open a draft with a subject, optional prompts, and its source page. The site cannot confirm a sent email or DM. Never emit a message-sent, lead, or qualified-recruiter event from these clicks, and never send the email address, draft contents, or message contents to analytics.
 
@@ -74,3 +74,5 @@ Run `npm run check` to build and validate SEO plus analytics across every genera
 On an allowed production host, `?analytics_debug=1` enables session-scoped diagnostics and marks QA events with `is_debug: true`. `?analytics_debug=0` ends diagnostics. Mixpanel `accepted` is an ingestion acknowledgement; GA `processed_by_tag` is not proof the event reached reports. Use GA DebugView/Realtime and Mixpanel Events for end-to-end verification.
 
 Check the plan before adding events, prefer properties on existing events, and update this file and `docs/seo-analytics-audit.md` when behavior changes. Keep production analytics silent during local tests.
+
+Fun mode is hidden as of 5 December 2026: Home does not render the game or its toggle. Keep `FunWorld.astro` and `fun-world.ts` for possible future use. Saved game state cannot replace the ordinary homepage. The game event plan above is dormant, not a source of automatic events.
