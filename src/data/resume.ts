@@ -18,9 +18,9 @@ export const resume = {
         { text: "Shuru", href: "https://shurutech.com/" },
       ],
       period: "Oct 2024 – Present",
-      currentWork: {
+      inHouseProduct: {
         name: "DesignOps",
-        description: "I’m working on DesignOps, Shuru’s own product for interior and kitchen & bath design studios. It brings project work, client approvals, procurement, and business operations into one place, with AI helping prepare the work for designers to review.",
+        description: "I worked on DesignOps, Shuru’s in-house product for interior and kitchen & bath design studios. It brings project work, client approvals, procurement, and business operations into one place, with AI helping prepare the work for designers to review.",
         url: "https://getdesignops.ai/",
       },
       bulletsHeading: "PICKUP Coffee · Previous client work",

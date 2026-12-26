@@ -8,6 +8,7 @@ import { AuditElement, documentFrom } from './audit-dom.mjs';
 const bundle = async entry => (await build({entryPoints: [entry], bundle: true, write: false, format: 'iife', platform: 'browser'})).outputFiles[0].text;
 const analytics = await bundle('src/scripts/analytics.ts');
 const game = await bundle('src/scripts/fun-world.ts');
+const storyChoices = await bundle('src/scripts/story-choices.ts');
 const scan = async dir => (await Promise.all((await readdir(dir, {withFileTypes:true})).map(e => e.isDirectory() ? scan(join(dir,e.name)) : [join(dir,e.name)]))).flat();
 const files = (await scan('dist')).filter(path => path.endsWith('.html'));
 
@@ -116,11 +117,55 @@ const anchor=env.document.querySelectorAll('a').find(a=>a.getAttribute('href')==
 anchor.dispatch('auxclick',{button:1});assert.equal(env.mp.length,1);assert.equal(env.ga().length,1);
 env.clear();anchor.dispatch('auxclick',{button:2});assert.equal(env.mp.length,0);
 const work=create(await readFile('dist/work/index.html','utf8'),'/work');work.clear();
-assert.equal(work.document.querySelectorAll('details, summary').length,0,'career history must be readable without expanding a disclosure');
+assert.doesNotMatch(home, /PICKUP Coffee|DesignOps|reducing-order-cancellations|data-story-choices/i, 'Home keeps individual Shuru assignments under Work');
+assert.equal(work.document.querySelector('.career-list').querySelectorAll('details, summary').length,0,'career history must be readable without expanding a disclosure');
 assert.equal(work.document.querySelectorAll('.job').length,4);
 for(const job of work.document.querySelectorAll('.job')) job.querySelector('h3').dispatch('click');
 assert.equal(work.mp.length,0,'static career headings must not send interaction events');
 assert.equal(work.ga().length,0,'static career headings must stay silent in both providers');
+for (const [page, initial, panels] of [
+  [work, null, ['preparing-only', 'both-updates', 'manual-updates']],
+  [create(await readFile('dist/work/reducing-order-cancellations/index.html','utf8'), '/work/reducing-order-cancellations'),
+    'coffee-brews', ['order-arrives', 'coffee-brews', 'ready-for-pickup']],
+]) {
+  page.clear();
+  const controls = page.document.querySelector('[data-story-choices]');
+  assert.ok(controls.hidden, 'inactive controls stay hidden until their script loads');
+  const buttons = controls.querySelectorAll('button');
+  assert.deepEqual(buttons.map(button => button.getAttribute('aria-controls')), panels);
+  vm.runInContext(storyChoices, page.context);
+  assert.equal(controls.hidden, false);
+  if (controls.dataset.storyChoices === 'question') {
+    const invitation = controls.closest('details');
+    assert.ok(invitation && !invitation.open, 'Work starts with the coffee question closed');
+    const selectedWork = invitation.closest('#selected-work');
+    const story = selectedWork.querySelector('a[href="/work/reducing-order-cancellations"]');
+    assert.ok(story && !story.closest('details'), 'the full story is accessible without opening the question');
+    // The fixture has no native summary activation. Simulate both disclosure events.
+    for (const open of [true, false, true]) {
+      invitation.querySelector('summary').click();
+      invitation.open = open;
+      invitation.dispatch('toggle');
+    }
+  }
+  function checkSelection(selected) {
+    for (const button of buttons) {
+      const id = button.getAttribute('aria-controls');
+      assert.equal(button.getAttribute('aria-pressed'), String(id === selected), id);
+      assert.equal(page.document.querySelector('#' + id).hidden, id !== selected, id);
+    }
+  }
+  checkSelection(initial);
+  for (const button of buttons) {
+    const id = button.getAttribute('aria-controls');
+    button.click();
+    checkSelection(id);
+    button.click();
+    checkSelection(initial === null ? null : id);
+  }
+  assert.equal(page.mp.length, 0, 'story choices stay silent in Mixpanel');
+  assert.equal(page.ga().length, 0, 'story choices stay silent in GA4');
+}
 // Retain interaction coverage for a future return of Fun mode.
 if(documentFrom(home).querySelector('#mode-toggle')) {
 env=create(home);env.clear();vm.runInContext(game,env.context);assert.equal(env.mp.length,0,'restoring mode must not count as interaction');
@@ -210,4 +255,4 @@ env=create(home,'/?email=private@example.com&utm_source=newsletter&utm_campaign=
 assert.equal(env.mp[0].properties.utm_source,'newsletter');
 assert.ok(!env.mp[0].properties.$current_url.includes('email='));
 assert.ok(!env.mp[0].properties.$current_url.includes('analytics_debug='));
-console.log(JSON.stringify({status:'passed',pages:pageCount,links:linkCount,silentRedirects:redirectCount,checks:['one page view per provider','all link categories and project actions','exact production hosts only','independent provider failures','middle click','static career content stays silent','game disabled without restoring saved mode'],pageEvents:rows},null,2));
+console.log(JSON.stringify({status:'passed',pages:pageCount,links:linkCount,silentRedirects:redirectCount,checks:['one page view per provider','all link categories and project actions','exact production hosts only','independent provider failures','middle click','static career content stays silent','story choices switch panels without tracking','game disabled without restoring saved mode'],pageEvents:rows},null,2));

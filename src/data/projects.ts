@@ -49,6 +49,22 @@ export const projects: Project[] = [
     favorite: true,
   },
   {
+    name: "Big Head Club",
+    slug: "big-head-club",
+    shortDescription: "A daily India quiz and head-to-head matches.",
+    url: "https://www.bigheadquiz.com/",
+    type: "Quiz game",
+    status: "Active",
+    metricLabel: "Daily quiz",
+    metric: "10 questions",
+    description:
+      "In The Big Ten, everyone gets the same ten questions about India each day. Share your score or challenge a friend to a live round of Bollywood trivia or mental maths.",
+    owned: "I built the daily quiz and live matchmaking. If you’re still waiting for an opponent after 15 seconds, a bot called Chip steps in.",
+    tags: ["Daily streaks", "Live matches", "Weekly leaderboard"],
+    code: "BHC",
+    favorite: true,
+  },
+  {
     name: "Year Progress Tracker",
     slug: "year-progress",
     shortDescription: "A small reminder of the year going by.",

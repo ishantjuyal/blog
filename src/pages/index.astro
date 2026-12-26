@@ -6,13 +6,15 @@ import { projects } from "../data/projects";
 const latestPosts = (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 2);
 const selectedProjects = projects.filter((project) => project.favorite).slice(0, 3);
 ---
-<SiteLayout title="Ishant Juyal — Product Manager & Builder" description="Ishant Juyal is a product manager at Shuru, currently working on DesignOps, former co-founder of Crework, and builder of PM Quest, Secret Santa Organizer, and Chrome extensions.">
+<SiteLayout title="Ishant Juyal — Crework Co-founder & Product Manager" description="Ishant Juyal co-founded Crework in college and now works in product at Shuru. He also makes small things on the internet, reads fiction, and occasionally writes.">
   <main id="main">
     <div id="home-content">
       <header class="home-intro">
-        <h1>Ishant Juyal</h1>
+        <h1>Hey, I'm Ishant.</h1>
         <p>I build products and figure things out along the way.</p>
-        <p class="intro-detail">Product at <a href="/work">Shuru</a>, currently working on DesignOps.<br /> Previously co-founded Crework.<br class="desktop-break" /> An engineer by education, an occasional <a href="/notes">writer</a> by habit.</p>
+        <p>I co-founded <a href="/life#crework">Crework</a> in college to help people learn by building things together. A few years later, I quit my job to work on it full-time.</p>
+        <p>These days, I work in product at <a href="/work">Shuru</a>.</p>
+        <p>I also make small things on the internet, read a lot of fiction, and occasionally <a href="/notes">write</a>.</p>
       </header>
       <section class="home-section" aria-labelledby="projects-heading">
         <div class="section-heading">
@@ -51,8 +53,8 @@ const selectedProjects = projects.filter((project) => project.favorite).slice(0,
 <style>
   .home-intro { margin-bottom: 43px; }
   .home-intro h1 { margin-bottom: 18px; }
-  .home-intro > p { font-size: 15px; }
-  .home-intro .intro-detail { margin-top: 12px; color: var(--site-muted); font-size: 14px; line-height: 1.8; }
+  .home-intro p { text-wrap: pretty; }
+  .home-intro p + p { margin-top: 14px; }
   .home-section { margin-bottom: 34px; }
   .home-section .section-heading { margin-bottom: 5px; }
   .home-projects .index-link { display: grid; grid-template-columns: 104px minmax(0, 1fr) 12px; gap: 18px; padding: 12px 0; }
@@ -62,7 +64,6 @@ const selectedProjects = projects.filter((project) => project.favorite).slice(0,
   .notes-list .index-link { padding: 10px 0; font-size: 14px; }
   .home-postscript { color: var(--site-muted); font-size: 13px; margin-top: 37px; }
   @media (max-width: 600px) {
-    .desktop-break { display: none; }
     .home-intro { margin-bottom: 33px; }
     .home-projects .index-link { grid-template-columns: minmax(0, 1fr) 12px; gap: 0 10px; padding: 12px 0; }
     .project-description { grid-row: 2; }

@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import OrderReplay from "../../components/stories/OrderReplay.astro";
 ---
 <SiteLayout
   title="Reducing order cancellations — Ishant Juyal"
@@ -8,13 +9,13 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
   <main id="main">
     <a class="back-link" href="/work#selected-work">All work</a>
     <article>
-      <header class="page-intro story-intro">
-        <p class="story-meta">PICKUP Coffee via Shuru · Product management</p>
+      <header class="page-intro">
+        <span class="eyebrow">PICKUP Coffee via Shuru · Product management</span>
         <h1>Reducing cancellations by fixing a mismatch in order tracking</h1>
-        <p class="story-deck">Baristas worked from printed receipts. Customers waited for an update in the app. A gap between the two was contributing to avoidable cancellations.</p>
+        <p>Baristas worked from printed receipts. Customers waited for an update in the app. A gap between the two was contributing to avoidable cancellations.</p>
       </header>
 
-      <div class="prose story-body">
+      <div class="prose">
         <h2>The starting point was revenue</h2>
         <p>I was asked to improve revenue. I started with the funnel to understand where orders were being lost and found substantial cancellation leakage early in the order journey.</p>
         <p>I split cancellations into customer-led and store-led cancellations, then looked at customer feedback, comments, complaints, and timing patterns to understand what was happening.</p>
@@ -27,21 +28,11 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
         <p>My hypothesis was that the unchanged status was contributing to cancellations: customers were waiting for an acknowledgement that the store’s receipt-driven workflow did not depend on.</p>
         <p>We automated the initial transition to “Preparing,” reducing the dependency on a manual tablet update. The change aligned order tracking more closely with how baristas already worked.</p>
 
+        <OrderReplay />
+
         <h2>Where automation stopped</h2>
         <p>The trade-off was that an automatic update could say “Preparing” before a barista had actually started. It was an assumption based on the store workflow, not a confirmation of preparation.</p>
-
-        <aside class="status-boundary" aria-label="Who controlled each order update">
-          <div>
-            <h3>Automatic</h3>
-            <p>The initial status transition to “Preparing.”</p>
-          </div>
-          <div>
-            <h3>Controlled by the store</h3>
-            <p>Further status updates, the instruction to come to the store, and cancellation with a valid reason.</p>
-          </div>
-        </aside>
-
-        <p>We kept those later decisions with the barista. Customers would only be told to come to the store after a further status update. If a store could not fulfil an order, it could still cancel it and give a valid reason.</p>
+        <p>We kept every later update with the barista. Customers would only be told to come to the store after a further status update. If a store could not fulfil an order, it could still cancel it and give a valid reason.</p>
 
         <h2>What changed</h2>
         <p>After the change, we observed fewer cancellations, with no negative impact observed in the other metrics we monitored.</p>
@@ -51,23 +42,11 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
         <p>The investigation connected the revenue goal to a small operational dependency. Understanding what baristas actually worked from helped me identify why the customer-facing status could fall behind—and where automation could help while leaving readiness and exceptions with the store.</p>
       </div>
     </article>
-    <div class="story-footer"><a href="/work#selected-work">Back to selected work</a></div>
+    <div class="story-footer"><a class="text-link" href="/work#selected-work">Back to selected work</a></div>
   </main>
 </SiteLayout>
 <style>
-  .back-link { font-size: 14px; }
-  .story-intro { margin-bottom: 35px; }
-  .story-intro .story-meta { margin-bottom: 14px; font-size: 13px; }
-  .story-intro h1 { max-width: 620px; font-size: clamp(28px, 4.5vw, 34px); line-height: 1.25; letter-spacing: -0.9px; }
-  .story-intro .story-deck { max-width: 610px; font-size: 17px; line-height: 1.75; }
-  .story-body { font-size: 16px; }
-  .story-body h2 { margin-top: 38px; font-size: 21px; letter-spacing: -0.3px; }
-  .story-body h2:first-child { margin-top: 0; }
-  .status-boundary { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 26px 0; padding: 22px 0; border-block: 1px solid var(--site-border); }
-  .status-boundary h3 { margin: 0 0 9px; font-size: 16px; }
-  .status-boundary p { margin: 0; font-size: 16px; line-height: 1.7; }
-  .story-footer { margin-top: 42px; padding-top: 23px; border-top: 1px solid var(--site-border); font-size: 14px; }
-  @media (max-width: 500px) {
-    .status-boundary { grid-template-columns: 1fr; gap: 22px; }
-  }
+  h1 { text-wrap: balance; }
+  .prose h2:first-child { margin-top: 0; }
+  .story-footer { margin-top: 42px; padding-top: 23px; border-top: 1px solid var(--site-border); }
 </style>

@@ -1,0 +1,90 @@
+---
+import CoffeeIllustration from "./CoffeeIllustration.astro";
+import StoryChoices from "./StoryChoices.astro";
+
+const choices = [
+  {
+    id: "preparing-only",
+    label: "Only “Preparing”",
+    lead: "That’s what we chose.",
+    explanation: "“Preparing” could appear early, but only the barista could call you in. We saw fewer cancellations.",
+  },
+  {
+    id: "both-updates",
+    label: "“Preparing” and “Ready”",
+    lead: "What if you arrive too soon?",
+    explanation: "We automated “Preparing” and left “Ready” to the barista. We saw fewer cancellations.",
+  },
+  {
+    id: "manual-updates",
+    label: "Neither",
+    lead: "A missed tap left customers guessing.",
+    explanation: "We automated “Preparing” and left pickup to the barista. We saw fewer cancellations.",
+  },
+];
+---
+<details class="decision">
+  <summary>
+    <span class="invitation">What would you have done?</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m3 6 5 5 5-5" />
+    </svg>
+  </summary>
+  <div class="lead">
+    <h3>The coffee was brewing. The app had no idea.</h3>
+    <p>Some customers cancelled while the app showed no progress. Baristas worked from paper receipts, so they could start a drink without updating the order on the tablet.</p>
+    <div class="illustration"><CoffeeIllustration /></div>
+  </div>
+  <StoryChoices label="Which order updates would you automate?" choices={choices} variant="question">
+    {choices.map(({ id, lead, explanation }) => (
+      <p class="answer" id={id} hidden><strong>{lead}</strong> {explanation}</p>
+    ))}
+  </StoryChoices>
+</details>
+
+<style>
+  .decision { margin-top: 14px; border-block: 1px solid var(--site-border); }
+  .decision[open] { padding-bottom: 23px; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 17px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .invitation { font-weight: 500; }
+  summary svg { flex-shrink: 0; color: var(--site-muted); }
+  summary:hover svg { color: var(--site-foreground); }
+  summary:hover .invitation { text-decoration: underline; text-underline-offset: 4px; }
+  .decision[open] summary svg { transform: rotate(180deg); }
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25%;
+    column-gap: 18px;
+    margin-bottom: 17px;
+  }
+  h3 { align-self: end; font-size: 20px; line-height: 1.45; letter-spacing: -0.3px; text-wrap: balance; }
+  .lead p { margin-top: 8px; line-height: 1.65; text-wrap: pretty; }
+  .illustration { grid-column: 2; grid-row: 1 / 3; place-self: center end; max-width: 145px; }
+  .illustration :global(svg) { display: block; width: 100%; height: auto; }
+  .answer {
+    margin-top: 15px;
+    padding-left: 14px;
+    border-left: 2px solid var(--site-border);
+    font-size: 14px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .answer strong { font-weight: 500; }
+  @media (max-width: 600px) {
+    .lead { grid-template-columns: minmax(0, 1fr) 22%; column-gap: 13px; }
+  }
+  @media (max-width: 500px) {
+    h3 { align-self: center; font-size: 17px; line-height: 1.5; letter-spacing: normal; }
+    .lead p { grid-column: 1 / -1; }
+    .illustration { grid-row: 1; max-width: 75px; }
+  }
+</style>

@@ -1,12 +1,12 @@
 # SEO and analytics audit
 
-Audited 25 September 2026; local coverage updated 4 December 2026 for the first selected-work story and the current DesignOps work at Shuru. Production domain: https://www.ishantjuyal.com.
+Audited 25 September 2026. Local coverage updated 26 December 2026 for Big Head Club, the homepage introduction, and the move of the coffee question to Work on [Ishant’s site](https://www.ishantjuyal.com).
 
 ## Current result
 
-The redesigned site has the technical SEO essentials and a shared GA4/Mixpanel event plan. Local verification passes across **15 indexable pages, the 404 page, 254 rendered link instances, four static career entries, and the game interactions**. Twelve legacy URL stubs redirect without sending duplicate analytics. Link coverage was rechecked after adding the selected-work entry and cancellation story, moving DesignOps into Shuru, and making all career entries permanently visible.
+Local verification covers **13 indexable pages, the 404 page, 216 rendered links, four static career entries, and two interactive parts of the coffee story**. Sixteen URL stubs redirect without initializing analytics. Fun mode remains hidden.
 
-**This is local verification, not a claim that production reports already contain these events.** Tests execute the actual tracking and game code against built HTML with fake provider clients; they never send traffic. The redesigned homepage also loads in the browser. Deployment and provider-dashboard verification are still pending.
+Tests run the tracking and story code against built HTML with fake provider clients. They send no traffic. Deployment and provider-dashboard verification are still pending.
 
 The live homepage inspected before these changes loaded Mixpanel but not Google Analytics. GA existed only in an unused legacy layout. The supplied GA screenshot also says no data has been received and confirms measurement ID **G-GPHNTYTXYB**. That same ID is now configured in the shared layout. The production Mixpanel token is present in the existing live page, but the Vercel build configuration has not yet been inspected; the new deployment must retain `PUBLIC_MIXPANEL_TOKEN`.
 
@@ -22,13 +22,13 @@ Start with searches such as “Ishant Juyal,” “Ishant Juyal product manager,
 |---|---|
 | Page titles and descriptions | Unique titles and meaningful descriptions on every indexable page; homepage identifies your name and role |
 | Canonical URLs | Consistent `https://www.ishantjuyal.com` URLs, matching the existing production www redirect |
-| Sitemap | `/sitemap.xml` contains exactly the 15 indexable pages, including `/work/reducing-order-cancellations` |
+| Sitemap | `/sitemap.xml` contains all 13 indexable pages, including `/projects/big-head-club` and `/work/reducing-order-cancellations` |
 | Crawling | `/robots.txt` allows production crawling and points to the sitemap; preview builds disallow crawling and carry noindex |
 | Structured data | Person, WebSite, homepage ProfilePage, page metadata, and BlogPosting for the two notes, with actual publication dates |
 | Sharing | Open Graph/Twitter metadata and a 1200×630 social card |
 | Renamed URLs | Permanent Vercel redirects for `/lab` → `/projects`, `/writing` → `/notes`, their detail paths, and `/resume` → `/work` |
 | Error pages | Friendly 404 with noindex, excluded from the sitemap |
-| Internal links | 132 internal link instances resolve in the build; none point to the renamed old routes |
+| Internal links | The build resolves all 111 internal links. None point to renamed routes. |
 | Content delivery | Core text and links are rendered as static HTML; the optional game does not replace the searchable content |
 
 Structured data and sitemaps make information explicit; Google decides indexing and presentation. References: [profile pages](https://developers.google.com/search/docs/appearance/structured-data/profile-page), [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
@@ -64,34 +64,36 @@ Keyboard update, 26 September 2026: pressing Enter on the game board while at an
 
 ## Page-by-page coverage
 
-**Common on all 13 pages (including 404):** page view; header/home navigation; footer Email → `contact_link_clicked`; LinkedIn/GitHub/X → `social_link_clicked`; Substack profile → `newsletter_opened`. Every row below passed local event dispatch tests. Production receipt is pending for every page.
+**Common on all 14 pages (including 404):** page view; header/home navigation; footer Email → `contact_link_clicked`; LinkedIn/GitHub/X → `social_link_clicked`; Substack profile → `newsletter_opened`. Every row below passed local event dispatch tests. Production receipt is pending for every page.
 
 | Page | Additional actions |
 |---|---|
-| `/` | Two featured project details → `project_opened(details)`; two notes → `note_opened`; role and question invitations → purpose-labelled email links; social profiles appear once in the footer; Fun mode and its toggle are not rendered |
-| `/projects` | Four project links across Active projects and Chrome extensions → `project_opened(details)` |
+| `/` | Crework, Shuru and “write” use `navigation_clicked` with `link_context=body`. Crework goes to `/life#crework` and reports `destination_path=/life`. Three featured project links use `project_opened(details)`. Two notes use `note_opened`. Role and question invitations use purpose-labelled email links. Social profiles appear once in the footer. |
+| `/projects` | Five project links across Active projects and Chrome extensions → `project_opened(details)` |
 | `/projects/pm-quest` | Visit PM Quest → `project_opened(visit)`; next Secret Santa → `project_opened(details)`; All projects → navigation |
-| `/projects/secret-santa` | Visit Secret Santa → `project_opened(visit)`; next Year Progress → `project_opened(details)`; All projects → navigation |
+| `/projects/secret-santa` | Visit Secret Santa → `project_opened(visit)` · Next Big Head Club → `project_opened(details)` · All projects → navigation |
+| `/projects/big-head-club` | Visit Big Head Club → `project_opened(visit)` · Next Year Progress → `project_opened(details)` · All projects → navigation |
 | `/projects/year-progress` | Visit Year Progress → `project_opened(visit)`; next Focus Hours → `project_opened(details)`; All projects → navigation |
 | `/projects/focus-hours` | Visit Focus Hours → `project_opened(visit)`; next PM Quest → `project_opened(details)`; All projects → navigation |
 | `/notes` | Two article links → `note_opened`; two newsletter panels → `newsletter_opened(personal/product)` |
 | `/notes/books` | All notes → navigation; Share a thought → LinkedIn/X/email with `contact_intent=feedback`; article itself does not emit note_opened on arrival |
 | `/notes/how-to-un-fry-my-brain` | All notes → navigation; Share a thought → LinkedIn/X/email with `contact_intent=feedback`; article itself does not emit note_opened on arrival |
-| `/work` | Visit DesignOps within Shuru → `outbound_link_clicked` with `destination_domain=getdesignops.ai` and `link_context=body`; selected cancellation story → `navigation_clicked` with `link_context=body`; four static career entries produce no custom events; projects link → navigation; Discuss a role → LinkedIn/email with `contact_intent=role` |
+| `/work` | The cancellation story and projects link use `navigation_clicked` with `link_context=body`. Visit DesignOps within Shuru uses `outbound_link_clicked` with `destination_domain=getdesignops.ai` and `link_context=body`. Discuss a role uses LinkedIn or email with `contact_intent=role`. |
 | `/work/reducing-order-cancellations` | Page view with `page_section=work`; All work and Back to selected work → `navigation_clicked` with `link_context=body`; no new event type or handler |
 | `/life` | Bookshelf → `note_opened`; Work/Projects/Notes → navigation; Ask me a question → LinkedIn/X/email with `contact_intent=question`; the timeline itself is static text with no new events |
 | Missing URL / 404 | Common events plus recovery links → navigation; page_path records the requested missing URL; page excluded from search indexing |
 
-The 15 static redirect stubs are `/lab`, the seven old project detail URLs under `/lab/`, the three removed project URLs under `/projects/`, `/writing`, the two old note URLs under `/writing/`, and `/resume`. Removed Appvia, TailorUp, and Loopwise URLs redirect directly to `/projects`. They send no events before navigation; the destination page sends its own page view. Vercel's native permanent redirects handle those paths in production.
+The 16 static redirect stubs are `/lab`, the eight project URLs under `/lab/`, the three removed project URLs under `/projects/`, `/writing`, the two old note URLs under `/writing/`, and `/resume`. Removed Appvia, TailorUp, and Loopwise URLs redirect directly to `/projects`. They send no events before navigation; the destination page sends its own page view. Vercel's native permanent redirects handle those paths in production.
 
 The new cancellation story uses the shared layout for canonical, social, structured-data, and analytics configuration. It is an indexable `WebPage` under Work, with no invented publication date. Its content follows Ishant’s account of the investigation and the controls retained by stores. The outcome is qualitative: no unverified cancellation percentage, measurement window, or revenue uplift is published. Existing all-page SEO and fake-client analytics checks cover the new route and every added link; no production analytics are enabled on localhost.
 
-The current-work update keeps Shuru as one continuous employer from October 2024 to the present. DesignOps is the current in-house product, while PICKUP Coffee is previous client work; both are presented inside the Shuru career entry. Home, Work, Life, metadata, and the game’s Work description reflect this distinction. The product description follows the public [DesignOps website](https://getdesignops.ai/); no new formal job title, product assignment date, or commercial achievement is inferred. DesignOps remains an ordinary outbound link, with no new SDK, handler, or event type.
+Home highlights co-founding Crework and working in product at Shuru. Shuru remains one continuous employer from October 2024 to the present. Work and Life describe DesignOps as past in-house work and PICKUP Coffee as past client work. No current assignment is named. The product description follows the public [DesignOps website](https://getdesignops.ai/). DesignOps remains an ordinary outbound link.
 
-All four career entries are now permanently visible static sections. The `career_details_opened` event and delegated toggle handler were retired on 4 December 2026. Existing historical events keep their company labels; loading or reading an already-visible entry must not generate an expansion event or a replacement impression. The local checks verify that Work has no disclosure controls and clicking a static company heading sends no event to either provider.
+All four career entries are permanently visible static sections. The `career_details_opened` event and delegated toggle handler were retired on 4 December 2026. Existing historical events keep their company labels. Loading or reading an entry must not generate an expansion event or a replacement impression. The local checks verify that career history has no disclosure controls and clicking a company heading sends no event to either provider.
 
 ## What intentionally does not produce a custom event
 
+- Opening or closing the coffee question under Selected work, choosing an answer, or stepping through the order replay in the cancellation story. Local tests verify that the question starts closed, the story link stays visible, and the controls stay silent in both providers.
 - Reading text, scrolling, hovering, and ordinary game movement.
 - Returning to a discovered game stop, reading a career entry, or restoring saved game state.
 - The skip-to-content link, right-click, or opening a context menu. Normal activation and middle-click are covered.
@@ -155,7 +157,7 @@ For a real production check, visit `https://www.ishantjuyal.com/?analytics_debug
 
 The earlier Vercel connection request was declined, so publication remains pending permission to connect this checkout to the existing `blog` project. After deployment, verify all public routes, redirect status codes, sitemap/robots, and production tracking requests. Then confirm representative events and their parameters in GA4 DebugView/Realtime and Mixpanel Events. The in-app analytics tabs requested sign-in, and computer access to Brave was not approved. The supplied GA screenshot was readable, but no dashboard-level event receipt has been confirmed yet.
 
-Project cleanup, 4 December 2026: only PM Quest and Secret Santa Organizer are featured as active projects. Year Progress Tracker and Focus Hours remain live under Chrome extensions. Appvia, TailorUp, and Loopwise are removed from listings, detail pages, metadata, and the sitemap. The game retains six stops: PM Quest, Secret Santa, Projects, Notes, Work, and Life. The Projects stop uses the existing navigation event; all other event semantics are unchanged.
+Project cleanup, 4 December 2026: PM Quest and Secret Santa Organizer were the two active projects featured at the time. Year Progress Tracker and Focus Hours remain live under Chrome extensions. Appvia, TailorUp, and Loopwise are removed from listings, detail pages, metadata, and the sitemap. The game retains six stops: PM Quest, Secret Santa, Projects, Notes, Work, and Life. The Projects stop uses the existing navigation event; all other event semantics are unchanged.
 
 Home contact simplification, 5 December 2026: the invitation shows one “Discuss a role” email link and one “Ask me a question” email link, preserving their draft prompts and intent/channel properties. LinkedIn and X remain generic footer links without inferred intent. Other pages retain their contextual channel choices. No new events or handlers.
 

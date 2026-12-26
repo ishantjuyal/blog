@@ -1,0 +1,102 @@
+---
+interface Props {
+  label: string;
+  choices: { id: string; label: string }[];
+  variant: "question" | "timeline";
+}
+
+const { label, choices, variant } = Astro.props;
+---
+<div data-story-choices={variant} role="group" aria-label={label} hidden>
+  {variant === "question" && <h3>{label}</h3>}
+  <div class:list={["choices", variant]}>
+    {choices.map((choice) => (
+      <button type="button" aria-controls={choice.id}>{choice.label}</button>
+    ))}
+  </div>
+</div>
+<div aria-live="polite" aria-atomic="true">
+  <slot />
+</div>
+
+<script>
+  import "../../scripts/story-choices";
+</script>
+
+<style>
+  h3 { margin-bottom: 10px; }
+  .choices { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  button {
+    background: var(--site-background);
+    border: 1px solid var(--site-border);
+    border-radius: 5px;
+    padding: 6px 13px;
+    min-height: 35px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  button:hover { border-color: var(--site-muted); }
+  button[aria-pressed="true"] {
+    background: var(--site-foreground);
+    color: var(--site-background);
+    border-color: var(--site-foreground);
+  }
+
+  .timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 0;
+    margin: 18px 0 13px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    inset: 9px calc(100% / 6) auto;
+    height: 1px;
+    background: var(--site-border);
+  }
+  .timeline button {
+    position: relative;
+    padding: 0 2px 4px;
+    background: transparent;
+    border: 0;
+    color: var(--site-muted);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .timeline button::before {
+    content: "";
+    display: block;
+    margin: 4px auto 9px;
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    background: var(--site-background);
+    border: 1px solid var(--site-muted);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--site-background);
+  }
+  .timeline button:hover { color: var(--site-foreground); }
+  .timeline button:hover::before { background: var(--site-muted); }
+  .timeline button[aria-pressed="true"] { color: var(--site-foreground); font-weight: 500; }
+  .timeline button[aria-pressed="true"]::before {
+    background: currentColor;
+    border-color: currentColor;
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+  }
+  @media (max-width: 480px) {
+    button { padding: 7px 10px; }
+    .question { display: grid; grid-template-columns: 43fr 57fr; }
+    .question button { padding-inline: 4px; }
+    .question button:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 380px) {
+    button { font-size: 12.5px; }
+  }
+  @media (pointer: coarse) {
+    button { min-height: 44px; }
+  }
+</style>

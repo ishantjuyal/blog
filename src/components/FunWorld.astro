@@ -3,9 +3,9 @@ import { projects } from "../data/projects";
 const featured = projects.filter((project) => project.favorite).slice(0, 2);
 const stops = [
   ...featured.map((project, index) => ({ id: project.slug, name: project.name, description: project.description, href: `/projects/${project.slug}`, x: 4 + index * 8, y: 3, icon: index, code: project.code, type: project.type })),
-  { id: "projects", name: "Projects", description: "Two active projects and two live Chrome extensions.", href: "/projects", x: 20, y: 3, icon: 2 },
+  { id: "projects", name: "Projects", description: "Browse my active projects and live Chrome extensions.", href: "/projects", x: 20, y: 3, icon: 2 },
   { id: "notes", name: "Notes", description: "A small collection of writing, books, and things I’m thinking about.", href: "/notes", x: 4, y: 12, icon: 3 },
-  { id: "work", name: "Work", description: "Product at Shuru: DesignOps now, PICKUP Coffee previously. Earlier chapters at Crework, Houseworks, and Jar.", href: "/work", x: 12, y: 12, icon: 4 },
+  { id: "work", name: "Work", description: "I work in product at Shuru. Before that, I was at Crework, Houseworks, and Jar.", href: "/work", x: 12, y: 12, icon: 4 },
   { id: "life", name: "Life", description: "A little about the person behind these projects.", href: "/life", x: 20, y: 12, icon: 5 },
 ];
 const icons = [

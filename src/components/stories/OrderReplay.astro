@@ -1,0 +1,80 @@
+---
+import StoryChoices from "./StoryChoices.astro";
+
+const moments = [
+  {
+    id: "order-arrives",
+    label: "Order arrives",
+    note: "“Preparing” can appear before the barista starts. That was the risk we accepted to give customers an earlier update.",
+  },
+  {
+    id: "coffee-brews",
+    label: "Coffee brews",
+    note: "The barista could already be making the drink while the customer saw no progress. Automating “Preparing” closed that gap.",
+  },
+  {
+    id: "ready-for-pickup",
+    label: "Barista marks it ready",
+    note: "The barista still decides when the customer should come in. An automatic update could have sent someone to the shop too early.",
+  },
+];
+---
+<section id="order-replay" aria-labelledby="replay-heading">
+  <h3 id="replay-heading">What did the customer see?</h3>
+  <p>Follow one order through the shop. The barista starts from a printed receipt and skips the first tap on the tablet.</p>
+  <StoryChoices label="Moment in the order" variant="timeline" choices={moments}>
+    {moments.map(({ id, note }) => (
+      <div id={id} hidden={id !== "coffee-brews"}>
+        <div class="comparison">
+          {["Before the change", "After the change"].map((label, index) => {
+            const status = id === "ready-for-pickup" ? "Ready for pickup" : index === 0 ? "No update yet" : "Preparing";
+            return (
+              <div class="view">
+                <svg viewBox="0 0 32 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="1.5" width="26" height="43" rx="5" />
+                  <path d="M13 5h6M13 41h6" />
+                  {status === "Preparing" ? (
+                    <path d="M9 21h12v4a6 6 0 0 1-12 0zM21 22c6-1 5 6-1 5M13 18c2-2-2-3 0-5M17 18c2-2-2-3 0-5M9 33h13" />
+                  ) : (
+                    <g>
+                      <circle cx="16" cy="22.5" r="8" />
+                      <path d={status === "No update yet" ? "M16 17v6l4 2" : "M12 23l3 3 5-7"} />
+                    </g>
+                  )}
+                </svg>
+                <div><small>{label}</small><span>{status}</span></div>
+              </div>
+            );
+          })}
+        </div>
+        <p class="note">{note}</p>
+      </div>
+    ))}
+  </StoryChoices>
+</section>
+
+<style>
+  section { margin: 30px 0; scroll-margin-top: 24px; }
+  section h3 { margin: 0 0 8px; line-height: 1.5; }
+  section p { margin: 0; text-wrap: pretty; }
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 13px 0;
+    border-block: 1px solid var(--site-border);
+  }
+  .view { display: flex; align-items: center; gap: 13px; }
+  .view + .view { border-left: 1px solid var(--site-border); padding-left: 20px; }
+  svg { width: 30px; flex: none; }
+  small { display: block; color: var(--site-muted); font-size: 12px; line-height: 1.5; }
+  span { display: block; font-size: 15px; font-weight: 500; line-height: 1.45; margin-top: 2px; }
+  section .note { font-size: 14px; line-height: 1.6; margin-top: 15px; }
+  @media (max-width: 500px) {
+    .comparison { gap: 13px; }
+    .view { flex-direction: column; align-items: start; gap: 6px; }
+    .view + .view { padding-left: 14px; }
+    svg { width: 24px; }
+    span { font-size: 14px; }
+  }
+</style>
